@@ -33,6 +33,7 @@ class VpcStack(cdk.NestedStack):
                 )
             )
 
+        # nat_gateways=1 creates one NAT in a public subnet; all private subnets route egress through it.
         self.vpc = ec2.Vpc(
             self,
             "Vpc",

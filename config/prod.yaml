@@ -7,6 +7,6 @@ vpc:
   name: cdk-test-prod
   cidr: 20.0.0.0/16
   max_azs: 3
-  nat_gateways: 3
+  nat_gateways: 1
   private_subnet:
     enabled: true

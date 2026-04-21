@@ -33,6 +33,7 @@ class NetworkStack(cdk.NestedStack):
         # Note: avoid 'availability_zones' — that name is reserved by the CDK base class.
         self.vpc_id: str = vpc_nested.vpc.vpc_id
         self.vpc_availability_zones: str = cdk.Fn.join(",", vpc_nested.vpc.availability_zones)
-        self.public_subnet_ids: str = cdk.Fn.join(
-            ",", [s.subnet_id for s in vpc_nested.vpc.public_subnets]
-        )
+        pub = vpc_nested.vpc.public_subnets
+        self.public_subnet_ids: str = cdk.Fn.join(",", [s.subnet_id for s in pub]) if pub else ""
+        priv = vpc_nested.vpc.private_subnets
+        self.private_subnet_ids: str = cdk.Fn.join(",", [s.subnet_id for s in priv]) if priv else ""
